@@ -53,8 +53,8 @@ export function flatten(segments: RawSegment[], from?: number, to?: number): Fla
   const sorted = [...points].sort((p, q) => p - q);
   const out: FlatSlice[] = [];
   for (let i = 0; i < sorted.length - 1; i++) {
-    const start = sorted[i];
-    const end = sorted[i + 1];
+    const start = sorted[i]!;
+    const end = sorted[i + 1]!;
     let best: RawSegment | null = null;
     for (const x of items) {
       if (x.a <= start && x.b >= end && (!best || rank(x.s) > rank(best))) best = x.s;

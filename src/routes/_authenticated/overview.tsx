@@ -104,7 +104,7 @@ function Overview() {
         <DayStrip day={day} segments={segs} categories={cats} />
         <div className="mt-3 flex flex-wrap gap-3 text-xs text-muted-foreground">
           {cats.filter((c) => m.byCategory[c.id]).map((c) => (
-            <span key={c.id} className="flex items-center gap-1.5"><span className="size-2 rounded-sm" style={{ background: catColor(c) }} />{c.name} <span className="num">{fmtDuration(m.byCategory[c.id])}</span></span>
+            <span key={c.id} className="flex items-center gap-1.5"><span className="size-2 rounded-sm" style={{ background: catColor(c) }} />{c.name} <span className="num">{fmtDuration(m.byCategory[c.id] ?? 0)}</span></span>
           ))}
           {m.idleMs > 0 && <span className="flex items-center gap-1.5"><span className="size-2 rounded-sm bg-idle" />Idle</span>}
         </div>
@@ -190,7 +190,7 @@ function WeekSummary({ weekStart, segs, cats }: { weekStart: Date; segs: never[]
             <div className="relative w-full rounded-sm bg-muted" style={{ height: `${(v.activeMs / max) * 80 + 2}px` }}>
               <div className="absolute inset-x-0 bottom-0 rounded-sm bg-primary" style={{ height: `${v.activeMs ? (v.focusMs / v.activeMs) * 100 : 0}%` }} />
             </div>
-            <span className="text-[10px] text-muted-foreground">{days[i].toLocaleDateString(undefined, { weekday: "narrow" })}</span>
+            <span className="text-[10px] text-muted-foreground">{days[i]!.toLocaleDateString(undefined, { weekday: "narrow" })}</span>
           </div>
         ))}
       </div>

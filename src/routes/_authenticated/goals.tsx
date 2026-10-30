@@ -61,7 +61,7 @@ function Goals() {
                           </div>
                         </div>
                         <Slider className="mt-3" value={[g.progress]} max={100} step={5}
-                          onValueCommit={([v]) => save.mutate({ id: g.id, progress: v, status: v === 100 ? "done" : "active" })} />
+                          onValueCommit={([v]) => save.mutate({ id: g.id, progress: v ?? 0, status: v === 100 ? "done" : "active" })} />
                       </li>
                     );
                   })}

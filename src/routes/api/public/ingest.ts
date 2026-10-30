@@ -51,7 +51,7 @@ export const Route = createFileRoute("/api/public/ingest")({
           if (!a || !b || b <= a || b > now.getTime() + 120000 || b - a > 12 * 3600000) continue;
           const state = ["active", "idle", "sleep"].includes(s.state ?? "") ? s.state! : "active";
           const domain = s.domain?.toLowerCase().slice(0, 255) ?? null;
-          const rule = state === "active" ? matchRule((rules ?? []) as Rule[], { domain, url: s.url, title: s.title, app_name: s.app_name }) : null;
+          const rule = state === "active" ? matchRule((rules ?? []) as Rule[], { domain, url: s.url ?? null, title: s.title ?? null, app_name: s.app_name ?? null }) : null;
           if (rule?.exclude) continue;
           if (paused && state === "active") continue;
           rows.push({

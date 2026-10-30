@@ -39,7 +39,7 @@ function Timeline() {
     const last = rows[rows.length - 1]?.[0];
     const prev = rows[rows.length - 1]?.at(-1);
     if (last && prev && last.state === s.state && last.category_id === s.category_id && (last.domain ?? last.app_name) === (s.domain ?? s.app_name) && Date.parse(s.started_at) - Date.parse(prev.ended_at) < 60000)
-      rows[rows.length - 1].push(s);
+      rows[rows.length - 1]!.push(s);
     else rows.push([s]);
   }
 
@@ -64,8 +64,8 @@ function Timeline() {
         {isLoading ? <div className="p-6 text-sm text-muted-foreground">Loading…</div> :
           rows.length === 0 ? <div className="p-6"><Empty title="Nothing recorded">Connect the browser tracker in Settings or add a manual entry.</Empty></div> :
           rows.map((g) => {
-            const s = g[0];
-            const endAt = g[g.length - 1].ended_at;
+            const s = g[0]!;
+            const endAt = g[g.length - 1]!.ended_at;
             const ms = g.reduce((a, x) => a + Date.parse(x.ended_at) - Date.parse(x.started_at), 0);
             const c = s.category_id ? catMap.get(s.category_id) : undefined;
             const label = s.state !== "active" ? (s.state === "idle" ? "Idle" : s.state === "sleep" ? "System sleep" : "Paused") : s.domain ?? s.app_name ?? "Manual entry";
@@ -178,7 +178,7 @@ function ManualEntry({ day, onDone }: { day: Date; onDone: () => void }) {
   const create = useUpsert("activity_segments", ["segments"]);
   async function save() {
     const a = new Date(start), b = new Date(end);
-    if (!(b > a)) return toast.error("End must be after start");
+    if (!(b > a)) { toast.error("End must be after start"); return; }
     await create.mutateAsync({ source: "manual", state: "active", started_at: a.toISOString(), ended_at: b.toISOString(), app_name: label || "Manual entry", category_id: category || null, edited: true });
     toast.success("Entry added");
     onDone();

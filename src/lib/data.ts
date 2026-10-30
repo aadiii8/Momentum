@@ -50,7 +50,7 @@ export const useDevices = () =>
 export const useRules = () =>
   useQuery({ queryKey: ["rules"], queryFn: async () => check(await supabase.from("classification_rules").select("*").order("priority", { ascending: false })) });
 export const useSettings = () =>
-  useQuery({ queryKey: ["settings"], queryFn: async () => check(await supabase.from("user_settings").select("*").maybeSingle()) });
+  useQuery({ queryKey: ["settings"], queryFn: async () => check(await supabase.from("user_settings").select("*").maybeSingle()) as Settings | null });
 
 type TableName = keyof T;
 export function useUpsert<N extends TableName>(table: N, invalidate: string[]) {

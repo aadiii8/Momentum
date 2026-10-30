@@ -49,7 +49,7 @@ function Reports() {
           ["Idle time", fmtDuration(m.idleMs)],
           ["Sleep detected", fmtDuration(m.sleepMs)],
           ["Tasks completed", String(done.length)],
-          ...cats.filter((c) => m.byCategory[c.id]).map((c) => [c.name, fmtDuration(m.byCategory[c.id])]),
+          ...cats.filter((c) => m.byCategory[c.id]).map((c) => [c.name, fmtDuration(m.byCategory[c.id] ?? 0)]),
         ].map(([k, v]) => (
           <div key={k} className="flex justify-between px-5 py-3"><span className="text-muted-foreground">{k}</span><span className="num">{v}</span></div>
         ))}
