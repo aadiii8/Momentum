@@ -56,7 +56,7 @@ function Trackers() {
   async function createToken() {
     const raw = "mtm_" + [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
     const { error } = await supabase.from("devices").insert({ user_id: await currentUserId(), kind: "browser", name: "Chrome", token_hash: await sha256(raw) });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setToken(raw);
     qc.invalidateQueries({ queryKey: ["devices"] });
   }
@@ -161,7 +161,7 @@ function Rules() {
       </div>
       <form className="flex flex-wrap gap-2" onSubmit={(e) => {
         e.preventDefault();
-        if (!pattern.trim() || (!cat && !exclude)) return toast.error("Pick a category or exclude");
+        if (!pattern.trim() || (!cat && !exclude)) { toast.error("Pick a category or exclude"); return; }
         save.mutate({ match_type: type, pattern: pattern.trim().toLowerCase(), category_id: cat || null, exclude, priority: type === "url_pattern" ? 5 : 0 });
         setPattern("");
       }}>
