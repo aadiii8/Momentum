@@ -7,7 +7,7 @@ import { Progress } from "@/components/ui/progress";
 import { categoryMs, computeMetrics, flatten, fmtDuration } from "@/lib/activity";
 import {
   addDays, catColor, dayKey, startOfDay, trackerStatus, useCategories, useDevices, useGoals, useHabitLogs,
-  useHabits, useSegments, useSettings, useTasks, useUpsert,
+  useHabits, useSegments, useSettings, useTasks, useUpsert, useUpdateSettings,
 } from "@/lib/data";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -36,7 +36,7 @@ function Overview() {
   const { data: devices } = useDevices();
   const { data: settings } = useSettings();
   const qc = useQueryClient();
-  const updateSettings = useUpsert("user_settings", ["settings"]);
+  const updateSettings = useUpdateSettings();
   const updateTask = useUpsert("tasks", ["tasks"]);
 
   const m = computeMetrics(flatten(segs as never, day.getTime(), end.getTime()), cats);
@@ -69,9 +69,7 @@ function Overview() {
         <DayNav day={day} setDay={setDay} />
         <Button
           variant={paused ? "default" : "secondary"} size="sm"
-          onClick={() => settings && updateSettings.mutate({ ...settings, id: undefined, tracking_paused: !paused } as never, {
-            onSuccess: () => qc.invalidateQueries({ queryKey: ["settings"] }),
-          })}
+          onClick={() => updateSettings.mutate({ tracking_paused: !paused })}
         >
           {paused ? "Resume tracking" : "Pause tracking"}
         </Button>

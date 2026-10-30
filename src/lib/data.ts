@@ -95,3 +95,14 @@ export const dayKey = (d: Date) => {
 };
 export const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 export const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+export function useUpdateSettings() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (patch: Partial<Settings>) => {
+      const user_id = await uid();
+      check(await supabase.from("user_settings").upsert({ ...patch, user_id }));
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["settings"] }),
+  });
+}
