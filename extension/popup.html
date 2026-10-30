@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  body { width: 300px; margin: 0; padding: 16px; background: #1f2023; color: #ececee; font: 13px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 14px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #c6e86a; display: inline-block; }
+  label { display: block; color: #9a9ba3; font-size: 11px; margin: 10px 0 4px; }
+  input { width: 100%; box-sizing: border-box; background: #2a2b2f; border: 1px solid #3a3b40; color: inherit; border-radius: 6px; padding: 7px 8px; font: inherit; }
+  button { margin-top: 12px; width: 100%; background: #c6e86a; color: #1b2210; border: 0; border-radius: 6px; padding: 8px; font-weight: 600; cursor: pointer; }
+  .status { margin-top: 12px; padding: 10px; border-radius: 6px; background: #2a2b2f; color: #9a9ba3; font-size: 12px; }
+  .status b { color: #ececee; font-weight: 500; }
+</style>
+</head>
+<body>
+  <h1><span class="dot"></span>Momentum Tracker</h1>
+  <label for="url">Momentum app address</label>
+  <input id="url" placeholder="https://your-app.lovable.app" />
+  <label for="token">Device token (from Settings)</label>
+  <input id="token" type="password" placeholder="mtm_…" />
+  <button id="save">Save &amp; connect</button>
+  <div class="status" id="status">Not connected</div>
+  <script src="popup.js"></script>
+</body>
+</html>
