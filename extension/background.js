@@ -64,8 +64,15 @@ async function flush() {
       headers: { "content-type": "application/json", authorization: "Bearer " + s.config.token },
       body: JSON.stringify({ segments: batch }),
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) { await set({ remote: { ...s.remote, error: data.error || res.status, lastSync: s.remote.lastSync } }); return; }
+    const isJson = (res.headers.get("content-type") || "").includes("application/json");
+    const data = isJson ? await res.json().catch(() => ({})) : {};
+    if (!res.ok) {
+      let error = data.error;
+      if (!error && res.status === 401) error = "This address is private (it's the editor preview). Use the address shown in Momentum Settings → Trackers.";
+      if (!error && res.status === 404) error = "No Momentum app at this address. Check the app address.";
+      await set({ remote: { ...s.remote, error: error || "HTTP " + res.status, code: data.code, lastSync: s.remote.lastSync } });
+      return;
+    }
     const after = await state();
     await set({ queue: after.queue.slice(batch.length), remote: { ...data, error: null, lastSync: Date.now() } });
     if (data.idle_threshold_minutes) chrome.idle.setDetectionInterval(Math.max(60, data.idle_threshold_minutes * 60));

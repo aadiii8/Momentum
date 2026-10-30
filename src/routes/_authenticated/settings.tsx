@@ -23,6 +23,14 @@ async function sha256(t: string) {
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 
+// The editor preview (id-preview--*) sits behind the Lovable login, so outside
+// callers like the extension get a 401 before reaching our endpoint. Hand out
+// the stable, publicly reachable preview address instead.
+export function trackerBaseUrl(origin = window.location.origin) {
+  const m = origin.match(/^https:\/\/id-preview--([0-9a-f-]{36})\.lovable\.app$/);
+  return m ? `https://project--${m[1]}-dev.lovable.app` : origin;
+}
+
 function SettingsPage() {
   return (
     <>
@@ -85,7 +93,7 @@ function Trackers() {
             <div className="mt-3 space-y-2 rounded border border-primary/40 p-3 text-xs">
               <div>Copy now — it won't be shown again.</div>
               <div className="flex gap-2"><Input readOnly value={token} className="num h-8 text-xs" /><Button size="sm" variant="secondary" onClick={() => { navigator.clipboard.writeText(token); toast.success("Copied"); }}>Copy</Button></div>
-              <div className="flex gap-2"><Input readOnly value={window.location.origin} className="num h-8 text-xs" /><Button size="sm" variant="secondary" onClick={() => navigator.clipboard.writeText(window.location.origin)}>Copy</Button></div>
+              <div className="flex gap-2"><Input readOnly value={trackerBaseUrl()} className="num h-8 text-xs" /><Button size="sm" variant="secondary" onClick={() => navigator.clipboard.writeText(trackerBaseUrl())}>Copy</Button></div>
             </div>
           )}
         </div>
@@ -96,12 +104,17 @@ function Trackers() {
       </div>
       {devices.length > 0 && (
         <ul className="mt-4 divide-y rounded-md border text-sm">
-          {devices.map((d) => (
-            <li key={d.id} className="flex items-center justify-between px-3 py-2">
-              <span>{d.name} <span className="text-xs text-muted-foreground">· {d.last_seen_at ? `last seen ${new Date(d.last_seen_at).toLocaleString()}` : "never connected"}</span></span>
-              <Button size="sm" variant="ghost" onClick={() => confirm("Revoke this token?") && del.mutate(d.id)}>Revoke</Button>
-            </li>
-          ))}
+          {devices.map((d) => {
+            const expired = d.expires_at && Date.parse(d.expires_at) < Date.now();
+            return (
+              <li key={d.id} className="flex items-center justify-between px-3 py-2">
+                <span>{d.name} <span className="text-xs text-muted-foreground">· {d.revoked_at ? "revoked" : expired ? "expired" : d.last_seen_at ? `last seen ${new Date(d.last_seen_at).toLocaleString()}` : "never connected"}</span></span>
+                {d.revoked_at || expired
+                  ? <Button size="sm" variant="ghost" onClick={() => del.mutate(d.id)}>Remove</Button>
+                  : <Button size="sm" variant="ghost" onClick={async () => { if (!confirm("Revoke this token?")) return; const { error } = await supabase.from("devices").update({ revoked_at: new Date().toISOString() }).eq("id", d.id); if (error) toast.error(error.message); qc.invalidateQueries({ queryKey: ["devices"] }); }}>Revoke</Button>}
+              </li>
+            );
+          })}
         </ul>
       )}
     </Section>
