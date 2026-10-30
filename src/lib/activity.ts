@@ -146,7 +146,7 @@ export function matchRule(
       if (d === p || d.endsWith("." + p)) return r;
     }
     if (r.match_type === "app_name" && obs.app_name && obs.app_name.toLowerCase() === p) return r;
-    if (r.match_type === "url_pattern" && obs.url && wildcard(p.includes("*") ? p : `*${p}*`, obs.url)) return r;
+    if (r.match_type === "url_pattern" && obs.url && wildcard(`*${p}*`, obs.url)) return r;
     if (r.match_type === "title_pattern" && obs.title && obs.title.toLowerCase().includes(p)) return r;
   }
   return null;
