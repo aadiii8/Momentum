@@ -15,6 +15,13 @@
       "when": 1793357597364,
       "tag": "0001_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793359186635,
+      "tag": "0002_device_token_lifecycle",
+      "breakpoints": true
     }
   ]
 }

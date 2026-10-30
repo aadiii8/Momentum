@@ -170,28 +170,34 @@ export type Database = {
       devices: {
         Row: {
           created_at: string
+          expires_at: string | null
           id: string
           kind: string
           last_seen_at: string | null
           name: string
+          revoked_at: string | null
           token_hash: string
           user_id: string
         }
         Insert: {
           created_at?: string
+          expires_at?: string | null
           id?: string
           kind: string
           last_seen_at?: string | null
           name: string
+          revoked_at?: string | null
           token_hash: string
           user_id: string
         }
         Update: {
           created_at?: string
+          expires_at?: string | null
           id?: string
           kind?: string
           last_seen_at?: string | null
           name?: string
+          revoked_at?: string | null
           token_hash?: string
           user_id?: string
         }
