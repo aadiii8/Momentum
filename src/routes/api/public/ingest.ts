@@ -25,10 +25,13 @@ export const Route = createFileRoute("/api/public/ingest")({
       OPTIONS: async () => new Response(null, { status: 204, headers: CORS }),
       POST: async ({ request }) => {
         const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "").trim();
-        if (!token || token.length < 32) return json({ error: "Missing device token" }, 401);
+        if (!token) return json({ error: "No device token sent. Paste the token from Settings.", code: "missing_token" }, 401);
+        if (!/^mtm_[0-9a-f]{48}$/.test(token)) return json({ error: "That doesn't look like a Momentum token (should start with mtm_). Copy it again from Settings.", code: "malformed_token" }, 401);
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data: device } = await supabaseAdmin.from("devices").select("*").eq("token_hash", await sha256(token)).maybeSingle();
-        if (!device) return json({ error: "Unknown device token" }, 401);
+        if (!device) return json({ error: "Token not recognised. It may have been deleted, or created on a different Momentum address. Create a new token in Settings.", code: "invalid_token" }, 401);
+        if (device.revoked_at) return json({ error: "This token was revoked in Settings. Create a new token.", code: "revoked_token" }, 401);
+        if (device.expires_at && Date.parse(device.expires_at) < Date.now()) return json({ error: "This token has expired. Create a new token in Settings.", code: "expired_token" }, 401);
 
         let body: { segments?: InSeg[] } = {};
         try { body = await request.json(); } catch { /* heartbeat only */ }
