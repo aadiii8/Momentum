@@ -1,1 +1,0 @@
-ALTER TABLE public.devices ADD COLUMN IF NOT EXISTS revoked_at timestamptz, ADD COLUMN IF NOT EXISTS expires_at timestamptz DEFAULT (now() + interval '365 days');

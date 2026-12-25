@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>momentum</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header><img src="icons/32.png" width="24" height="24" alt="">momentum <output>Checking…</output></header>
+    <main>
+      <strong id="domain">—</strong>
+      <dl>
+        <dt>Current session</dt><dd id="session">—</dd>
+        <dt>Today</dt><dd id="today">—</dd>
+      </dl>
+      <button disabled>Checking…</button>
+      <p>Records foreground domains locally. Pauses on lock or idle. Paired desktop settings control the timeout.</p>
+      <details hidden>
+        <summary>Connect to momentum</summary>
+        <label>Extension ID<input readonly></label>
+        <p id="connection"></p>
+        <button id="approve" hidden>Approve for 15 minutes</button>
+        <button id="revoke" hidden>Disconnect</button>
+      </details>
+      <p id="upgrade" role="alert" hidden>Older worker detected. Pause tracking and reload momentum in Manage extensions before using privacy controls or pairing.</p>
+      <details id="desktop" hidden open>
+        <summary>Windows desktop</summary>
+        <p>Share domain history, audible tabs and visible-window estimates with momentum on this PC.</p>
+        <button id="connectDesktop">Connect desktop</button>
+        <p id="nativeStatus" role="status"></p>
+      </details>
+      <details id="privacy" hidden>
+        <summary>Website privacy</summary>
+        <p>Changes apply to this browser. Manage previously imported visits separately in desktop Settings.</p>
+        <fieldset disabled>
+          <label>Exclude a domain and its subdomains
+            <input id="host" placeholder="example.com" autocomplete="off" spellcheck="false" maxlength="253">
+          </label>
+          <button id="exclude">Review exclusion</button>
+          <div id="excluded"></div>
+          <label>Keep completed visits
+            <select id="days">
+              <option value="0">Forever</option>
+              <option value="7">7 days</option>
+              <option value="30">30 days</option>
+              <option value="90">90 days</option>
+            </select>
+          </label>
+          <button id="erase">Pause and delete history</button>
+        </fieldset>
+        <p id="feedback" role="status"></p>
+        <div id="confirm" hidden>
+          <button id="apply">Confirm</button>
+          <button id="cancel">Cancel</button>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": {
+      "target/release/bridge.exe": "bridge.exe",
+      "../release/Momentum/brave-id.txt": "brave-id.txt",
+      "../release/Momentum/THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+    },
+    "windows": {
+      "nsis": { "installMode": "currentUser", "installerIcon": "icon.ico", "installerHooks": "hooks.nsh" }
+    }
+  }
+}

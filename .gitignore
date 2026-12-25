@@ -1,32 +1,65 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Dependencies
+node_modules/
 
-node_modules
-dist
-dist-ssr
-.output
-.vinxi
-.tanstack/**
-.nitro
+# Build outputs
+dist/
+dist-ssr/
 *.local
 
-# Wrangler / Cloudflare
-.wrangler/
-.dev.vars
+# TypeScript & caches
+*.tsbuildinfo
+.vite/
+.eslintcache
 
-# Editor directories and files
+# Testing & coverage
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# User backup exports & local databases
+*.sqlite
+*.db
+momentum-backup-*.json
+
+# Browser extension signing keys, packages and local test profiles
+*.pem
+*.crx
+extensions/browser/*.zip
+extensions/browser/profiles/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Editor & OS files
 .vscode/*
 !.vscode/extensions.json
-.idea
+!.vscode/settings.json
+.idea/
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+desktop.ini
+
+# Native desktop build outputs
+src-tauri/target/
+src-tauri/gen/
+portable/
+
+# Local releases, backups and profiling artifacts
+/release/
+*.sqlite-*
+*.db-*
+*.pfx
+*.key
+*.dmp
+*.etl
+momentum-desktop-*.json
+momentum-desktop-*.csv
+client_secret*.json
+*.apps.googleusercontent.com.json

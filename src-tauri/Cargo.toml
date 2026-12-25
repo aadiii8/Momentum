@@ -1,0 +1,26 @@
+[package]
+default-run = "momentum"
+name = "momentum"
+version = "0.9.3"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+getrandom = "0.3"
+sha2 = "0.11"
+tauri = { version = "2", features = ["tray-icon", "image-png", "custom-protocol"] }
+tauri-plugin-single-instance = "2"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows-sys = { version = "0.61", features = ["Win32_Networking_WinHttp", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_System_StationsAndDesktops", "Win32_Security", "Win32_UI_Accessibility", "Win32_UI_Shell", "Win32_Foundation", "Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_System_SystemInformation", "Win32_System_Time"] }
+winreg = "0.55"
+image = { version = "0.25", default-features = false, features = ["png"] }
+base64 = "0.21"
+windows = { version = "0.62.2", features = ["Media_Control", "Foundation_Collections", "UI_Notifications", "Data_Xml_Dom"] }
+
+[profile.dev]
+debug = 0
+incremental = false
